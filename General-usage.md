@@ -1,3 +1,7 @@
+# Usage
+```
+zztools [-h] [-q] [--sudo | --no-sudo] {execute,install,uninstall} ...
+```
 # Arguments
 * `-h`, `--help` - outputs help
 * `-q`, `--quiet` - quiet operation, all output to the stdout is supressed
