@@ -6,7 +6,7 @@ zztools install -c FILE -m FILE -p FILE [-g PACKAGEMANAGER [PACKAGEMANAGER ...]]
 Installs the given collections with the given packagemanagers. If you want to do more than that you should use a todolist. 
 # Arguments
 ## Non-Positional
-|Option              |Arguments |Descritpion |
+|Option              |Arguments |Description |
 |--------------------|----------|------------|
 |`-c`, `--collection-file`|`FILE`|specifies the file containing the collection(s). At the moment this argument is needed, though in the future it might become optional. Currently only json is supported, although yaml might work as well, but you might have to test that.|
 |`-m`, `--packagemanager-file`|`FILE`|specifies the file containing the packagemanager(s). At the moment this argument is needed, though in the future it might become optional. Currently only json is supported, although yaml might work as well, but you might have to test that.|
