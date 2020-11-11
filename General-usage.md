@@ -2,7 +2,8 @@
 ```
 zztools [-h] [-q] [--sudo | --no-sudo] {execute,install,uninstall} ...
 ```
-# Options
+# Arguments
+## Non-Positional
 |Option              |Arguments |Descritpion |
 |--------------------|----------|------------|
 |`-h`, `--help`      |none      |outputs help and exits|
