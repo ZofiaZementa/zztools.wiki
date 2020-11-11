@@ -50,3 +50,34 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 ### ExecuteStep command
     * type: string
     * description: the shell command which to execute
+# Examles
+```
+{
+    "list1": [
+        {
+            "type": "collection",
+            "command": {
+                "action": "install",
+                "collection": {
+                    "path": "collections.json",
+                    "name": "foo"
+                },
+                "packagemanagers": {
+                    "path": "packagemanagers.json",
+                    "allowed_packagemanagers": [
+                        "dnf",
+                        "flatpak"
+                    ]
+                },
+                "pseudopackages": {
+                    "path": "pseudopackages.json"
+                }
+            }
+        },
+        {
+            "type": "execute",
+            "command": "echo \"foo\""
+        }
+    ]
+}
+```
