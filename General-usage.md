@@ -4,7 +4,7 @@ zztools [-h] [-q] [--sudo | --no-sudo] {execute,install,uninstall} ...
 ```
 # Arguments
 ## Non-Positional
-|Option              |Arguments |Descritpion |
+|Option              |Arguments |Description |
 |--------------------|----------|------------|
 |`-h`, `--help`      |none      |outputs help and exits|
 |`-q`, `--quiet`     |none      |quiet operation, all output to the stdout is supressed|
