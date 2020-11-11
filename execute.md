@@ -3,6 +3,7 @@
 zztools execute [-h] -f FILE [TODOLIST ...]
 ```
 # Description
+Executes the given todolists from the given file
 # Arguments
 ## Positional
 |Argument            |Description |
