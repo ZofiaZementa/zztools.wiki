@@ -48,14 +48,14 @@ A todolist file consists of an object/dictionary, with the names of the todolist
                 * type: string
                 * description: the path to the file with the package mappings
 ### ExecuteStep command
-    * type: string
-    * description: the shell command which to execute
+* type: string
+* description: the shell command which to execute
 ### DownloadStep command
-    * type: object/dictionary
-    * attributes/keys:
-        * `url`
-            * type: string
-            * description: the url which to download
+* type: object/dictionary
+* attributes/keys:
+    * `url`
+        * type: string
+        * description: the url which to download
 # Examples
 ```
 {
