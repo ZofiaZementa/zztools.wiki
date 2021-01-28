@@ -50,7 +50,13 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 ### ExecuteStep command
     * type: string
     * description: the shell command which to execute
-# Examles
+### DownloadStep command
+    * type: object/dictionary
+    * attributes/keys:
+        * `url`
+            * type: string
+            * description: the url which to download
+# Examples
 ```
 {
     "list1": [
