@@ -83,6 +83,12 @@ A todolist file consists of an object/dictionary, with the names of the todolist
         {
             "type": "execute",
             "command": "echo \"foo\""
+        },
+        {
+            "type": "download",
+            "command": {
+                "url": "example.com"
+            }
         }
     ]
 }
