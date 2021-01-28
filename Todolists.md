@@ -41,10 +41,10 @@ A todolist file consists of an object/dictionary, with the names of the todolist
                 * type: list
                 * optional: yes
                 * description: the names of the packagemanagers which are to be used. If a package has multiple packagemanagers, the first one in the list is used. If this argument is not provided, all the packagemanagers in the file are used in a random order
-    * `pseudopackages`
+    * `pseudopa:ckages`
         * type: object/dictionary
         * attributes/keys:
-            * `path` 
+            * `path`
                 * type: string
                 * description: the path to the file with the package mappings
 ### ExecuteStep command
