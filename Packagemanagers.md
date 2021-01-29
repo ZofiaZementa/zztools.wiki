@@ -1,5 +1,5 @@
 # Description
-The syntax for the packagemanagers is described here. Packagemanagers are a mapping from a real packagemanager like `dnf` or `apt` to a packagemanager object which the program can understand.  Like with everything else, packagemanagers are stored in a json.
+The syntax for the packagemanagers is described here. Packagemanagers are a mapping from a real packagemanager like `dnf` or `apt` to a packagemanager object which the program can understand.  Like with everything else, packagemanagers are stored in a yaml or json.
 # Syntax
 A packagemanager file consists of an object/dictionary, with the names of the packagemanagers as attributes/keys and another object/dictionary as values.
 ## Packagemanager
