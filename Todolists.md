@@ -8,7 +8,7 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 * attributes/keys:
     * `type`
         * type: string
-        * possible values: `collection`, `execute`, `download`
+        * possible values: `collection`, `execute`, `download`, `unpack`
         * description: specifies the type of the step
     * `command`
         * type: depending on the step type
@@ -41,7 +41,7 @@ A todolist file consists of an object/dictionary, with the names of the todolist
                 * type: list
                 * optional: yes
                 * description: the names of the packagemanagers which are to be used. If a package has multiple packagemanagers, the first one in the list is used. If this argument is not provided, all the packagemanagers in the file are used in a random order
-    * `pseudopa:ckages`
+    * `pseudopackages`
         * type: object/dictionary
         * attributes/keys:
             * `path`
@@ -56,7 +56,53 @@ A todolist file consists of an object/dictionary, with the names of the todolist
     * `url`
         * type: string
         * description: the url which to download
+    * `to`
+        * type: string
+        * optional: yes
+        * description: a folder into which to download the file. if none is given, it is downloaded into the current directory
+### UnpackStep command
+* type: object/dictionary
+* attributes/keys:
+    * `archive`
+        * type: string
+        * description: this can be a path to the file which to unpack, or a full url, including the "https" part, otherwise it is indistinguishable from a path
+    * `to`
+        * type: string
+        * optional: yes
+        * description: a folder into which to unpack the archive, if none is given, it is unpacked in the current directory
 # Examples
+## YAML
+```
+list1:
+- type: collection
+  command:
+    action: install
+    collection:
+      path: collectiontest.yaml
+      name: foo
+    packagemanagers:
+      path: pmtest.yaml
+      allowed_packagemanagers:
+      - dnf
+      - flatpak
+    pseudopackages:
+      path: pseudopackagetest.yaml
+- type: execute
+  command: echo "foo"
+- type: download
+  command:
+    url: https://example.com
+    to: /tmp/
+- type: unpack
+  command:
+    archive: /tmp/asdf.tar.gz
+    to: /home/test/Downloads/
+- type: unpack
+  command:
+    archive: https://example.com/archive/to/download.zip
+    to: /home/test/Downloads/
+```
+## JSON
 ```
 {
     "list1": [
@@ -65,18 +111,18 @@ A todolist file consists of an object/dictionary, with the names of the todolist
             "command": {
                 "action": "install",
                 "collection": {
-                    "path": "collections.json",
+                    "path": "collectiontest.json",
                     "name": "foo"
                 },
                 "packagemanagers": {
-                    "path": "packagemanagers.json",
+                    "path": "pmtest.json",
                     "allowed_packagemanagers": [
                         "dnf",
                         "flatpak"
                     ]
                 },
                 "pseudopackages": {
-                    "path": "pseudopackages.json"
+                    "path": "pseudopackagetest.json"
                 }
             }
         },
@@ -87,7 +133,22 @@ A todolist file consists of an object/dictionary, with the names of the todolist
         {
             "type": "download",
             "command": {
-                "url": "example.com"
+                "url": "https://example.com",
+                "to": "/tmp/"
+            }
+        },
+        {
+            "type": "unpack",
+            "command": {
+                "archive": "/tmp/asdf.tar.gz",
+                "to": "/home/test/Downloads"
+            }
+        },
+        {
+            "type": "unpack",
+            "command": {
+                "archive": https://example.com/archive/to/download.zip,
+                "to": "/home/test/Downloads/"
             }
         }
     ]

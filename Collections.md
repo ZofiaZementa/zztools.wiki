@@ -12,6 +12,20 @@ A collection file consists of an object/dictionary, with the names of the collec
         * type: list
         * description: names of the other collections included in this collection. Be careful, it is not checked, whether you include a collection in itself.
 # Example
+## YAML
+```
+foo:
+  packages:
+  - teamspeak
+  - vlc
+  collections:
+  - bar
+bar:
+  packages:
+  - steam
+  - discord
+```
+## JSON
 ```
 {
     "foo": {

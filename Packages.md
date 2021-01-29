@@ -7,6 +7,24 @@ A packages file consists of an object/dictionary, with the names of the packages
 * attributes/keys:
     * one for each available packagemanager, with the name of the package as a value
 # Examples
+## YAML
+```
+discord:
+  flatpak: com.discordapp.Discord
+vlc:
+  dnf: vlc
+steam:
+  flatpak: com.valvesoftware.Steam
+teamspeak:
+  flatpak: com.teamspeak.TeamSpeak
+slack:
+  flatpak: com.slack.Slack
+firefox:
+  dnf: firefox
+brave:
+  dnf: brave
+```
+## JSON
 ```
 {
     "discord": {

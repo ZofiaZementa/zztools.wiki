@@ -15,6 +15,18 @@ A packagemanager file consists of an object/dictionary, with the names of the pa
         * type: bool
         * description: whether to use sudo or something equivalent
 # Examples
+## YAML
+```
+dnf:
+  install: dnf install -y
+  uninstall: dnf remove -y
+  sudo: true
+flatpak:
+  install: flatpak install -y
+  uninstall: flatpak uninstall -y
+  sudo: true
+```
+## JSON
 ```
 {
     "dnf": {
