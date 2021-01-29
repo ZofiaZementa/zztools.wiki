@@ -1,6 +1,6 @@
 # Description
 Todolists are the heart of zztools. \
-The syntax for the todolists is described here. A todolist is a list of consecutive operations which are to be executed in that exact order. For now, a step can either be a shell command or a step to install/uninstall a collection. Likely, more steptypes will be added later on in the project. Like with everything else, todolists are stored in a json.
+The syntax for the todolists is described here. A todolist is a list of consecutive operations which are to be executed in that exact order. For now, a step can either be a shell command or a step to install/uninstall a collection. Likely, more steptypes will be added later on in the project. Like with everything else, todolists are stored in a yaml or json.
 # Syntax
 A todolist file consists of an object/dictionary, with the names of the todolists as attributes/keys and a list of steps in form of objects/dictionarys.
 ## Step
