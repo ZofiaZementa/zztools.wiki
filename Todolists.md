@@ -8,7 +8,7 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 * attributes/keys:
     * `type`
         * type: string
-        * possible values: `collection`, `execute`, `download`, `unpack`
+        * possible values: `collection`, `execute`, `download`, `unpack`, `git`
         * description: specifies the type of the step
     * `command`
         * type: depending on the step type
@@ -70,6 +70,21 @@ A todolist file consists of an object/dictionary, with the names of the todolist
         * type: string
         * optional: yes
         * description: a folder into which to unpack the archive, if none is given, it is unpacked in the current directory
+### GitStep command
+* type: objects/dictionary
+* attributes/keys:
+    * `action`
+        * type: string
+        * description: the action which to execute
+        * possible values: `clone`
+#### GitCloneStep
+* `url`
+    * type: string
+    * description: the url of the repository
+* `path`
+    * type: string
+    * optional: yes
+    * description: the path to which to clone the repository, if none is given, it is cloned into the current working directory 
 # Examples
 ## YAML
 ```
@@ -96,11 +111,16 @@ list1:
 - type: unpack
   command:
     archive: /tmp/asdf.tar.gz
-    to: /home/test/Downloads/
+    to: ~/Downloads/
 - type: unpack
   command:
     archive: https://example.com/archive/to/download.zip
-    to: /home/test/Downloads/
+    to: ~/Downloads/
+- tyep: git
+  command:
+    action: clone
+    url: https://github.com/ZofiaZementa/zztools.git
+    path: ~/Desktop/zztools/
 ```
 ## JSON
 ```
@@ -141,14 +161,22 @@ list1:
             "type": "unpack",
             "command": {
                 "archive": "/tmp/asdf.tar.gz",
-                "to": "/home/test/Downloads"
+                "to": "~/Downloads"
             }
         },
         {
             "type": "unpack",
             "command": {
-                "archive": https://example.com/archive/to/download.zip,
-                "to": "/home/test/Downloads/"
+                "archive": "https://example.com/archive/to/download.zip",
+                "to": "~/Downloads/"
+            }
+        },
+        {
+            "type": "git",
+            "command": {
+                "action": "clone",
+                "url": "https://github.com/ZofiaZementa/zztools.git",
+                "path": "~/Desktop/zztools/"
             }
         }
     ]
