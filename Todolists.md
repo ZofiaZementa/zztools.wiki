@@ -133,7 +133,7 @@ list1:
     url: https://github.com/ZofiaZementa/zztools.git
     path: ~/Desktop/zztools/
 - type: list
-    name:list2
+    name: list2
 list2:
 - type: execute
   command: echo "bar"
