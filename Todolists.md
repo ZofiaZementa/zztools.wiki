@@ -71,7 +71,7 @@ A todolist file consists of an object/dictionary, with the names of the todolist
         * optional: yes
         * description: a folder into which to unpack the archive, if none is given, it is unpacked in the current directory
 ### GitStep command
-* type: objects/dictionary
+* type: object/dictionary
 * attributes/keys:
     * `action`
         * type: string
@@ -84,7 +84,18 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 * `path`
     * type: string
     * optional: yes
-    * description: the path to which to clone the repository, if none is given, it is cloned into the current working directory 
+    * description: the path to which to clone the repository, if none is given, it is cloned into the current working directory
+### ListStep command
+* type: object/dictionary
+* attributes/keys:
+    * `path`
+        * type: string
+        * optional: yes
+        * description: the path to the file containing the todolist. this is only optional, if the provided name exists in the current file
+    * `name`
+        * type: string
+        * optional: yes
+        * description: the name of the todolist. this is only optional if a path is provided and there only exists one todolist at that path
 # Examples
 ## YAML
 ```
@@ -116,11 +127,16 @@ list1:
   command:
     archive: https://example.com/archive/to/download.zip
     to: ~/Downloads/
-- tyep: git
+- type: git
   command:
     action: clone
     url: https://github.com/ZofiaZementa/zztools.git
     path: ~/Desktop/zztools/
+- type: list
+    name:list2
+list2:
+- type: execute
+  command: echo "bar"
 ```
 ## JSON
 ```
@@ -178,6 +194,18 @@ list1:
                 "url": "https://github.com/ZofiaZementa/zztools.git",
                 "path": "~/Desktop/zztools/"
             }
+        },
+        {
+            "type": "list",
+            "command": {
+                "name": "list2"
+            }
+        }
+    ],
+    "list2": [
+        {
+            "type": "execute",
+            "command": "echo \"bar\""
         }
     ]
 }
