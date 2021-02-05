@@ -96,6 +96,16 @@ A todolist file consists of an object/dictionary, with the names of the todolist
         * type: string
         * optional: yes
         * description: the name of the todolist. this is only optional if a path is provided and there only exists one todolist at that path
+### MakeStep command
+* type: object/dictionary
+* attributes/keys:
+    * `path`
+        * type: string
+        * description: the path to the directory containng the makefile. This can also be a url to either a git repository or an archive, which will then be cloned/downloaded and unpacked first.
+    * `target`
+        * type: string
+        * optional: yes
+        * description: the target which to make, if none is given, make will be called without a target
 # Examples
 ## YAML
 ```
@@ -134,6 +144,9 @@ list1:
     path: ~/Desktop/zztools/
 - type: list
     name:list2
+- type: make
+    path: https://github.com/cowsay-org/cowsay.git
+    target: install
 list2:
 - type: execute
   command: echo "bar"
@@ -199,6 +212,13 @@ list2:
             "type": "list",
             "command": {
                 "name": "list2"
+            }
+        },
+        {
+            "type": "make",
+            "command": {
+                "path": "https://github.com/cowsay-org/cowsay.git",
+                "target": "install"
             }
         }
     ],
