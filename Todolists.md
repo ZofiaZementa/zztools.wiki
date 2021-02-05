@@ -8,7 +8,7 @@ A todolist file consists of an object/dictionary, with the names of the todolist
 * attributes/keys:
     * `type`
         * type: string
-        * possible values: `collection`, `execute`, `download`, `unpack`, `git`
+        * possible values: `collection`, `execute`, `download`, `unpack`, `git`, `make`
         * description: specifies the type of the step
     * `command`
         * type: depending on the step type
